@@ -1,0 +1,33 @@
+---
+title: "Diagramme de séquence montrant une première exécution 
+de collaboration entre les instances de classes par l'envoi de
+ messages"
+---
+
+sequenceDiagram
+
+    participant Jungle
+    participant Eau
+    participant Plante
+    participant Proie
+    participant Predateur
+
+    Jungle->>Eau: créer Eau()
+
+    Jungle->>Plante: créer Plante()
+
+    Jungle->>Proie: créer Proie()
+
+    Jungle->>Predateur: créer Predateur()
+
+    Proie->>Eau: boire()
+
+    Predateur->>Eau: boire()
+
+    Proie->>Plante: manger()
+
+    Predateur->>Proie: manger()
+
+    Jungle->>Eau: evoluer()
+
+    Jungle->>Plante: evoluer()

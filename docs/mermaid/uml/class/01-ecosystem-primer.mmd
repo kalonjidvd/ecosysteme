@@ -1,0 +1,86 @@
+---
+title: "Diagramme de classe de l’écosystème montrant les différentes classes et leurs liens"
+---
+
+classDiagram
+
+class Jungle {
+    +main()
+}
+
+class Proie {
+    -espece : string
+    -energie : int
+
+    +Proie(espece : string)
+
+    +getEspece() string
+    +getEnergie() int
+
+    +setEnergie(energie : int) void
+
+    +boire(lePointDeau : Eau) void
+
+    +augmenterDEnergie(energie : int) void
+
+    +manger(laPlante : Plante) void
+}
+
+class Predateur {
+    -espece : string
+    -energie : int = 60
+
+    +Predateur(espece : string)
+
+    +getEspece() string
+    +getEnergie() int
+
+    +setEnergie(energie : int) void
+
+    +boire(lePointDeau : Eau) void
+
+    +manger(laProie : Proie) void
+
+    +augmenterDEnergie(energie : int) void
+}
+
+class Eau {
+    -quantite : int = 150
+
+    +Eau()
+
+    +getQuantite() int
+
+    +setQuantite(quantite : int) void
+
+    +diminuer(decroît : int) void
+
+    +evoluer() void
+}
+
+class Plante {
+    -espece : string
+    -taille : int = 150
+
+    +Plante(espece : string)
+
+    +getTaille() int
+
+    +setTaille(taille : int) void
+
+    +diminuer(decroît : int) void
+
+    +evoluer() void
+}
+
+Jungle --> "1" Proie : laProie
+Jungle --> "1" Predateur : lePredateur
+
+Jungle --> "1" Eau : lePointDeau
+Jungle --> "1" Plante : laPlante
+
+Proie ..> Eau : boit
+Predateur ..> Eau : boit
+
+Proie ..> Plante : mange
+Predateur ..> Proie : mange

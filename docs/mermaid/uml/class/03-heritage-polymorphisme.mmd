@@ -1,0 +1,81 @@
+---
+title: "Mise en œuvre du polymorphisme dans l’écosystème"
+---
+
+classDiagram
+
+class Jungle {
+    +main()
+}
+
+class Faune {
+    -espece : string
+    -energie : int
+
+    +Faune(espece : string, energie : int)
+
+    +boire(lePointDeau : Eau) void
+    +augmenterDEnergie(energie : int) void
+
+    +setEnergie(energie : int) void
+
+    +getEnergie() int
+    +getEspece() string
+
+    +manger() void
+}
+
+class Proie {
+    +Proie(energie : int, espece : string)
+}
+
+class Predateur {
+    +Predateur(energie : int, espece : string)
+}
+
+class Ressource {
+    -quantite : int
+
+    +Ressource(quantite : int)
+
+    +diminuerDeQuantite(quantite : int) void
+
+    +getQuantite() int
+
+    +setQuantite(quantite : int) void
+
+    +evoluer() void
+}
+
+class Eau {
+    +Eau(quantite : int)
+
+    +evoluer() void
+}
+
+class Plante {
+    -espece : string
+
+    +Plante(espece : string, quantite : int)
+
+    +getEspece() string
+
+    +croitre(quantite : int) void
+}
+
+Faune <|-- Proie
+Faune <|-- Predateur
+
+Ressource <|-- Eau
+Ressource <|-- Plante
+
+Jungle --> "1" Proie : laProie
+Jungle --> "1" Predateur : lePredateur
+
+Jungle --> "1..*" Ressource : lesRessources
+
+Proie ..> Plante : mange
+Proie ..> Eau : boit
+
+Predateur ..> Proie : mange
+Predateur ..> Eau : boit

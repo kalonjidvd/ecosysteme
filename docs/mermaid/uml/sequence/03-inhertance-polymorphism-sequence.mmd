@@ -1,0 +1,20 @@
+sequenceDiagram
+
+    participant Jungle
+    participant Ressource
+    participant Eau
+    participant Plante
+
+    Jungle->>Ressource: evoluer()
+
+    alt Objet dynamique = Eau
+
+        Ressource->>Eau: evoluer()
+        Eau-->>Jungle: évaporation
+
+    else Objet dynamique = Plante
+
+        Ressource->>Plante: evoluer()
+        Plante-->>Jungle: croissance
+
+    end

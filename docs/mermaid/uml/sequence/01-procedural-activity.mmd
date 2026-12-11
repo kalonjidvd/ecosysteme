@@ -1,0 +1,35 @@
+---
+    title : "Diagramme d'activité procédural de l'écosystème"
+---
+
+flowchart TD
+
+    A([Start])
+
+    B[Initialiser les données de l'écosystème]
+
+    C[Afficher les valeurs initiales]
+
+    D[La proie boit l'eau]
+
+    E[Le prédateur boit l'eau]
+
+    F[La proie mange la plante]
+
+    G[Le prédateur mange la proie]
+
+    H[Évolution de l'écosystème]
+
+    I[Afficher les valeurs finales]
+
+    J([Fin])
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+    F --> G
+    G --> H
+    H --> I
+    I --> J

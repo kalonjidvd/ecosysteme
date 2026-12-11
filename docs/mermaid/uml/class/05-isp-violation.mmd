@@ -1,0 +1,46 @@
+---
+title: "Le multihéritage dans notre contexte viole le ISP : Interface Segregation Principle"
+---
+
+classDiagram
+
+class Faune {
+    <<abstract>>
+
+    -energie : int
+    -espece : string
+
+    +Faune(energie : int, espece : string)
+
+    +boire(lePointDeau : Eau) void
+
+    +setEnergie(energie : int) void
+
+    +getEnergie() int
+    +getEspece() string
+
+    +manger(laRessource : Ressource) void
+}
+
+class Ressource {
+    <<abstract>>
+
+    -quantite : int
+
+    +Ressource(quantite : int)
+
+    +diminuer(decroit : int) void
+
+    +getQuantite() int
+
+    +setQuantite(quantite : int) void
+
+    +evoluer() void
+}
+
+class Proie {
+    +Proie()
+}
+
+Faune <|-- Proie
+Ressource <|-- Proie

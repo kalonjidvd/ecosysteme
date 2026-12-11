@@ -1,0 +1,148 @@
+---
+title: "L’ecosystème"
+---
+
+classDiagram
+
+class Jungle {
+    +main()
+}
+
+class ObjetJungle {
+    <<abstract>>
+
+    -monImage : Image
+    -position_X : double
+    -position_Y : double
+    -location : double
+
+    #evolution : Evoluable
+
+    +ObjetJungle(monImage : Image)
+
+    +dessineToi() void
+
+    +updatePosition_X() void
+    +updatePosition_Y() void
+
+    +getLocation() double
+
+    +evoluer()
+}
+
+class Faune {
+    -energie : int
+    -espece : string
+
+    #alimentation : RegimeAlimentaire
+    #mouvement : Mobilite
+
+    +Faune(energie : int, espece : string)
+
+    +diminuerDEnergie(energie : int) void
+    +augmenterDEnergie(energie : int) void
+
+    +boire(lePointDeau : PointDeau) void
+
+    +setEnergie(energie : int) void
+
+    +getEnergie() int
+    +getEspece() string
+
+    +manger(unObjetJungle : ObjetJungle) void
+
+    +seDeplacer() void
+}
+
+class Ressource {
+    -quantite : int
+
+    +Ressource(quantite : int)
+
+    +getQuantite() int
+    +setQuantite(quantite : int) void
+
+    +diminuerDeQuantite(quantite : int) void
+    +augmenterDeQuantite(quantite : int) void
+}
+
+class Lion {
+    +Lion(energie : int, espece : string)
+}
+
+class Babouin {
+    +Babouin(energie : int, espece : string)
+}
+
+class Aligator {
+    +Aligator(energie : int, espece : string)
+}
+
+class Arbre {
+    -espece : string
+
+    +Plante(espece : string, quantite : int)
+
+    +getEspece() string
+}
+
+class PointDeau {
+    +Eau(quantite : int)
+}
+
+class RegimeAlimentaire {
+    <<interface>>
+
+    +seNourrir(consommateur : Faune, consommable : ObjetJungle) void
+}
+
+class Carnivore
+class Herbivore
+
+RegimeAlimentaire <|.. Carnivore
+RegimeAlimentaire <|.. Herbivore
+
+class Mobilite {
+    <<interface>>
+
+    +seMouvoir(laFaune : Faune) void
+}
+
+class Marcher
+class Courir
+class Nager
+
+Mobilite <|.. Marcher
+Mobilite <|.. Courir
+Mobilite <|.. Nager
+
+class Evoluable {
+    <<interface>>
+
+    +evolution(unObjetJungle : ObjetJungle) void
+}
+
+class Faiblir
+class Pousser
+class Evaporer
+
+Evoluable <|.. Faiblir
+Evoluable <|.. Pousser
+Evoluable <|.. Evaporer
+
+ObjetJungle <|-- Faune
+ObjetJungle <|-- Ressource
+
+Faune <|-- Lion
+Faune <|-- Babouin
+Faune <|-- Aligator
+
+Ressource <|-- Arbre
+Ressource <|-- PointDeau
+
+Faune *-- RegimeAlimentaire : alimentation
+Faune *-- Mobilite : mouvement
+
+ObjetJungle *-- Evoluable : evolution
+
+Jungle *-- "1..*" ObjetJungle : lesObjetsJungle

@@ -1,0 +1,29 @@
+sequenceDiagram
+
+    participant Ecosystem
+    participant ObjetJungle
+    participant Aligator
+    participant Marcher
+    participant Nager
+
+    loop Évolution des objets
+
+        Ecosystem->>ObjetJungle: evoluer()
+
+        ObjetJungle-->>Ecosystem: comportement spécifique
+
+    end
+
+    Ecosystem->>Aligator: seDeplacer()
+
+    Aligator->>Marcher: seDeplacer()
+
+    Marcher-->>Aligator: déplacement terrestre
+
+    Ecosystem->>Aligator: setMobilite(Nager)
+
+    Ecosystem->>Aligator: seDeplacer()
+
+    Aligator->>Nager: seDeplacer()
+
+    Nager-->>Aligator: déplacement aquatique

@@ -1,0 +1,26 @@
+---
+title: "Mise en œuvre du OCP : Open Closed Principle, par la création de l’abstraction ObjetJungle"
+---
+
+classDiagram
+
+class ObjetJungle {
+    <<abstract>>
+
+    -monImage : Image
+    -position_X : double
+    -position_Y : double
+    -location : double
+    -evolution : Evoluable
+
+    +ObjetJungle(monImage : Image)
+
+    +dessineToi() void
+
+    +updatePosition_X() void
+    +updatePosition_Y() void
+
+    +getLocation() double
+
+    +evoluer()
+}

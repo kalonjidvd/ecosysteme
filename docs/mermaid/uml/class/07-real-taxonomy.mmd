@@ -1,0 +1,49 @@
+---
+title: "Taxonomie dans l’écosystème"
+---
+
+classDiagram
+
+class Faune {
+    <<abstract>>
+
+    -energie : int
+    -espece : string
+
+    #alimentation : RegimeAlimentaire
+    #mouvement : Mobilite
+
+    +Faune(energie : int, espece : string)
+
+    +diminuerDEnergie(energie : int) void
+    +augmenterDEnergie(energie : int) void
+
+    +boire(lePointDeau : PointDeau) void
+
+    +setEnergie(energie : int) void
+
+    +getEnergie() int
+    +getEspece() string
+
+    +manger(unObjetJungle : ObjetJungle) void
+
+    +seDeplacer() void
+}
+
+class Lion {
+    +Lion(energie : int, espece : string)
+}
+
+class Babouin {
+    +Babouin(energie : int, espece : string)
+}
+
+class Aligator {
+    +Aligator(energie : int, espece : string)
+}
+
+Faune <|-- Lion
+Faune <|-- Babouin
+Faune <|-- Aligator
+
+Aligator ..> Babouin : mange

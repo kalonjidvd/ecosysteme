@@ -1,0 +1,25 @@
+sequenceDiagram
+
+    participant Ecosystem
+    participant Aligator
+    participant Mobilite
+    participant Marcher
+    participant Nager
+
+    Ecosystem->>Aligator: seDeplacer()
+
+    Aligator->>Mobilite: seDeplacer()
+
+    Mobilite->>Marcher: seDeplacer()
+
+    Marcher-->>Aligator: déplacement terrestre
+
+    Ecosystem->>Aligator: setMouvement(Nager)
+
+    Ecosystem->>Aligator: seDeplacer()
+
+    Aligator->>Mobilite: seDeplacer()
+
+    Mobilite->>Nager: seDeplacer()
+
+    Nager-->>Aligator: déplacement aquatique

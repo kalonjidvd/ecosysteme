@@ -1,0 +1,45 @@
+---
+title: "Mise en œuvre du LSP (OCP) : Liskov Substitution Principle, par la création du type abstrait Evoluable"
+---
+
+classDiagram
+
+class ObjetJungle {
+    <<abstract>>
+
+    -monImage : Image
+    -position_X : double
+    -position_Y : double
+    -location : double
+
+    #evolution : Evoluable
+
+    +ObjetJungle(monImage : Image)
+
+    +dessineToi() void
+
+    +updatePosition_X() void
+    +updatePosition_Y() void
+
+    +getLocation() double
+
+    +evoluer()
+}
+
+class Evoluable {
+    <<interface>>
+
+    +evolution(unObjetJungle : ObjetJungle) void
+}
+
+class Faiblir
+
+class Pousser
+
+class Evaporer
+
+Evoluable <|.. Faiblir
+Evoluable <|.. Pousser
+Evoluable <|.. Evaporer
+
+ObjetJungle *-- Evoluable : evolution

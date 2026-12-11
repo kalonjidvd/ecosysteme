@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+
+title: "From Procedural Programming to Object-Oriented Design"
+
+message: >
+  If you use this workshop for teaching,
+  training, learning or research purposes,
+  please cite it using the metadata below.
+
+type: software
+
+authors:
+  - family-names: "KALONJI wa KADIMA"
+    given-names: "David"
+
+repository-code: "https://github.com/kalonjidvd"
+
+abstract: >
+  Educational workshop exploring the transition
+  from procedural programming to object-oriented
+  design through UML, Python, C++ and Java.
+
+keywords:
+  - Object-Oriented Programming
+  - UML
+  - Java
+  - C++
+  - Python
+  - Software Design
+  - Software Engineering
+  - Education
+
+license: CC-BY-NC-4.0
