@@ -1,4 +1,4 @@
-[![Binder](https://mybinder.org)](https://mybinder.org)
+[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/kalonjidvd/ecosysteme/main?urlpath=lab%2Ftree%2Fprocedural_to_oop.ipynb)
 
 # Workshop Structure
 
