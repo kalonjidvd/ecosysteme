@@ -1,3 +1,6 @@
+[![Binder](https://mybinder.org)](https://mybinder.org)
+
+
 # Workshop Structure
 
 The workshop is organized into two complementary parts.
