@@ -1,6 +1,5 @@
 [![Binder](https://mybinder.org)](https://mybinder.org)
 
-
 # progressive transformation of a basic object-oriented model into an architecture centered on responsibilities, behaviors, and abstractions
 
 An educational workshop exploring the transition from procedural thinking to object-oriented design through UML, Python, C++ and Java.
