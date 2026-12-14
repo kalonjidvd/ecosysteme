@@ -1,5 +1,4 @@
 #!/usr/bin/python
-#-*- coding: utf-8 -*-
 
 """
 Created on Wed Aug 31 10:13:39 2016
@@ -57,7 +56,7 @@ class Predateur:
         '''
         self.__energie += energie
 
-    
+
     # L'énergie du prédateur ne peut pas dépasser 100 par sa méthode boire
     def boire(self, lePointDeau):
         '''
@@ -73,7 +72,7 @@ class Predateur:
                 lePointDeau.diminuer(3)
                 self.augmenterDEnergie(3)
 
-    
+
     def manger(self, laProie):
         '''
             Permet a un predateur d'entrer en interaction avec un objet de type

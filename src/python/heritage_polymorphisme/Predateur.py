@@ -1,5 +1,4 @@
 #!/usr/bin/python
-#-*- coding: utf-8 -*-
 
 """
 Created on Wed Aug 31 10:13:39 2016
@@ -13,7 +12,7 @@ Last modified on Mon Dec 14 10:13:03 2026
     Cette declaration permet d'importer tout les membres publics du type de
     base Faune
 '''
-from Faune import Faune
+from .Faune import Faune
 
 '''
     Type derive (ou sous-classes, ou sous-type) de Faune. Declaration
@@ -50,4 +49,4 @@ class Predateur(Faune):
                 self.setEnergie(self.getEnergie()+1)
                 laProie.setEnergie(laProie.getEnergie()-1)
             laProie.setEnergie(0)
-         
+

@@ -1,5 +1,4 @@
 #!/usr/bin/python
-#-*- coding: utf-8 -*-
 
 """
 Created on Wed Aug 31 10:13:39 2016
@@ -13,7 +12,7 @@ Last modified on Mon Dec 14 10:13:03 2026
     Cette declaration permet d'importer tout les membres publics du type de
     base Faune
 '''
-from Faune import Faune
+from .Faune import Faune
 
 '''
     Type derive (ou sous-classes, ou sous-type) de Faune. Declaration
@@ -49,4 +48,4 @@ class Proie(Faune):
             if(laPlante.getQuantite() > 29):
                 laPlante.diminuerDeQuantite(1)
                 self.augmenterDEnergie(1)
-    
+

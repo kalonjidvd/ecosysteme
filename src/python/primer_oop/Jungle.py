@@ -1,5 +1,4 @@
 #!/usr/bin/python
-#-*- coding: utf-8 -*-
 
 """
 Created on Wed Aug 31 10:13:39 2016
@@ -10,10 +9,10 @@ Last modified on Mon Dec 14 10:13:03 2026
 """
 
 # Importation de tous les membres des classes de la simulation
-from Eau import Eau
-from Plante import Plante
-from Proie import Proie
-from Predateur import Predateur
+from .Eau import Eau
+from .Plante import Plante
+from .Proie import Proie
+from .Predateur import Predateur
 
 # Fonction principale, c'est le point d'entree de l'application
 def main():

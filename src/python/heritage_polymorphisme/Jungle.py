@@ -1,5 +1,4 @@
 #!/usr/bin/python
-#-*- coding: utf-8 -*-
 
 """
 Created on Wed Aug 31 10:13:39 2016
@@ -10,10 +9,11 @@ Last modified on Mon Dec 14 10:13:03 2026
 """
 
 # Importations des membres des types derives concrets
-from Plante import Plante
-from Eau import Eau
-from Proie import Proie
-from Predateur import Predateur
+from .Plante import Plante
+from .Eau import Eau
+from .Proie import Proie
+from .Predateur import Predateur
+
 
 # Fonction principale
 def main():
