@@ -1,6 +1,14 @@
 #!/usr/bin/python
 # -*- coding: utf-8 -*-
 
+"""
+Created on Wed Aug 31 10:13:39 2016
+Last modified on Mon Dec 14 10:13:03 2026
+
+@author: david KALONJi
+@email : kalonji@nyonga.systems
+"""
+
 lePointDeau = {'type': 'Eau', 'quantite': 68}
 laPlante = {'type': 'Plante', 'espece': 'Manguier', 'taille': 64}
 laProie = {'type': 'Proie', 'espece': 'Singe', 'energie': 29}

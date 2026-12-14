@@ -2,7 +2,7 @@
 /*
  * File:   Ecosystem.cpp
  * Author: David KALONJI
- * Email : kalonji@nyonga.systems
+ * Email : kalonjidvd@gmail.com
  *
  * Created on 26 aug 2016, 12:26
  * Last modified on Apr 21 16:30 2017
