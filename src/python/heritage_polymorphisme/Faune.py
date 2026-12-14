@@ -75,10 +75,13 @@ class Faune:
 
             @param lePointDeau
         '''
-        while self.energie <= 50:
-            if(lePointDeau.getQuantite() > 19):
-                lePointDeau.diminuerDeQuantite(3)
-                self.energie += 3
+        # La boucle s'arrete des que l'une des deux conditions devient fausse :
+        # la faune n'a plus soif (energie > 50) OU le point d'eau est trop bas
+        # (quantite <= 19). Sans la seconde condition, la boucle tournerait
+        # indefiniment quand l'eau vient a manquer.
+        while self.energie <= 50 and lePointDeau.getQuantite() > 19:
+            lePointDeau.diminuerDeQuantite(3)
+            self.energie += 3
 
 
     def manger(self, objetConsommable):

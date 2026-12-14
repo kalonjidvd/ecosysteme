@@ -67,10 +67,11 @@ class Predateur:
 
             @param lePointDeau
         '''
-        while self.__energie <= 50:
-            if(lePointDeau.getQuantite() > 19):
-                lePointDeau.diminuer(3)
-                self.augmenterDEnergie(3)
+        # Le predateur boit tant qu'il a soif (energie <= 50) ET que le point
+        # d'eau est suffisant (quantite > 19).
+        while self.__energie <= 50 and lePointDeau.getQuantite() > 19:
+            lePointDeau.diminuer(3)
+            self.augmenterDEnergie(3)
 
 
     def manger(self, laProie):
@@ -82,8 +83,10 @@ class Predateur:
 
             @param laProie
         '''
-        if(laProie.getEnergie() != 0):
-            while self.getEnergie() <= 99:
-                self.setEnergie(self.getEnergie()+1)
-                laProie.setEnergie(laProie.getEnergie()-1)
-            laProie.setEnergie(0)
+        # Le predateur ne peut pas prendre plus d'energie que la proie n'en a :
+        # il s'arrete quand il est rassasie (energie > 99) OU quand la proie
+        # n'a plus d'energie. La proie, une fois mangee, a une energie de 0.
+        while self.getEnergie() <= 99 and laProie.getEnergie() > 0:
+            self.setEnergie(self.getEnergie() + 1)
+            laProie.setEnergie(laProie.getEnergie() - 1)
+        laProie.setEnergie(0)

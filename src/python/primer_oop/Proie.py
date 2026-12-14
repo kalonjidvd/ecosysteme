@@ -65,10 +65,12 @@ class Proie:
 
             @param lePointDeau
         '''
-        while self.__energie <= 50:
-            if(lePointDeau.getQuantite() > 19):
-                lePointDeau.diminuer(5)
-                self.augmenterDEnergie(5)
+        # La proie boit tant qu'elle a soif (energie <= 50) ET que le point
+        # d'eau est suffisant (quantite > 19). Sans la seconde condition, la
+        # boucle tournerait indefiniment quand l'eau vient a manquer.
+        while self.__energie <= 50 and lePointDeau.getQuantite() > 19:
+            lePointDeau.diminuer(5)
+            self.augmenterDEnergie(5)
 
 
     # L energie de la proie ne peut pas depasser 100
@@ -81,7 +83,8 @@ class Proie:
 
             @param laPlante
         '''
-        while self.__energie <= 71:
-            if(laPlante.getTaille() > 29):
-                laPlante.diminuer(1)
-                self.augmenterDEnergie(1)
+        # La proie mange tant qu'elle a faim (energie <= 71) ET que la plante
+        # est assez grande (taille > 29).
+        while self.__energie <= 71 and laPlante.getTaille() > 29:
+            laPlante.diminuer(1)
+            self.augmenterDEnergie(1)

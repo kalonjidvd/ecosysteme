@@ -44,8 +44,10 @@ class Proie(Faune):
 
             @param laPlante
         '''
-        while self.energie <= 71:
-            if(laPlante.getQuantite() > 29):
-                laPlante.diminuerDeQuantite(1)
-                self.augmenterDEnergie(1)
+        # La proie mange tant qu'elle a faim (energie <= 71) ET que la plante
+        # est assez grande (quantite > 29). Si la plante est trop petite, la
+        # proie arrete de manger au lieu d'attendre indefiniment.
+        while self.energie <= 71 and laPlante.getQuantite() > 29:
+            laPlante.diminuerDeQuantite(1)
+            self.augmenterDEnergie(1)
 
