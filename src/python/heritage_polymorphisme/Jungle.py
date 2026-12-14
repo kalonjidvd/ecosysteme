@@ -1,20 +1,35 @@
 #!/usr/bin/python
 #-*- coding: utf-8 -*-
 
+"""
+Created on Wed Aug 31 10:13:39 2016
+Last modified on Mon Dec 14 10:13:03 2026
 
+@author: david KALONJi
+@email : kalonji@nyonga.systems
+"""
+
+# Importations des membres des types derives concrets
 from Plante import Plante
 from Eau import Eau
 from Proie import Proie
 from Predateur import Predateur
 
-
+# Fonction principale
 def main():
-
+    '''
+        Instanciation des objets des types concrets par l'appel des
+        constructeurs.
+    '''
     lePointDeau = Eau(68)
     laPlante = Plante(64, "Manguier")
     laProie = Proie("Singe", 29)
     lePredateur = Predateur("Lion", 37)
 
+    '''
+        Creation d'une liste lesRessources a l'aide des curly braces pour contenir
+        les objets Ressource qui seront sujets au polymorphisme.
+    '''
     lesRessources = {}
     lesRessources[0] = lePointDeau
     lesRessources[1] = laPlante

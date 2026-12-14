@@ -1,7 +1,7 @@
 /*
  * File:   Lion.h
  * Author: David KALONJI
- * Email : kalonjidvd@gmail.com
+ * Email : kalonji@nyonga.systems
  *
  * Created on Aug 26 12:28 2016
  * Last modified on Apr 21 13:25 2017

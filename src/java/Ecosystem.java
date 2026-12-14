@@ -9,7 +9,7 @@ import java.util.ArrayList; // Pour typer le tableau ObjetJungle
 /*
  * File:   Jungle.java
  * Author: David KALONJI
- * Email : kalonjidvd@gmail.com
+ * Email : kalonji@nyonga.systems
  *
  * Created on 27 Aug 2016, 12:26
  * Last modified on Apr 21 16:36 2017
